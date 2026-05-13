@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Our Memories ❤️</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    font-family: Arial;
+    color: white;
+    overflow: hidden;
+
+    /* 🌈 background */
+    background: linear-gradient(-45deg, #ff4d6d, #ff8fab, #7b2cbf, #3a0ca3);
+    background-size: 400% 400%;
+    animation: gradientBG 12s ease infinite;
+
+    /* ✅ CENTER FIX */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* particles */
+.bg-animation span {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 50%;
+    bottom: -50px;
+    animation: floatUp 10s linear infinite;
+}
+
+.bg-animation span:nth-child(1){ left:10%; animation-delay:0s;}
+.bg-animation span:nth-child(2){ left:25%; animation-delay:2s;}
+.bg-animation span:nth-child(3){ left:40%; animation-delay:4s;}
+.bg-animation span:nth-child(4){ left:60%; animation-delay:1s;}
+.bg-animation span:nth-child(5){ left:75%; animation-delay:3s;}
+.bg-animation span:nth-child(6){ left:90%; animation-delay:5s;}
+
+@keyframes floatUp {
+    0% { transform: translateY(0); opacity:0; }
+    50% { opacity:1; }
+    100% { transform: translateY(-110vh); opacity:0; }
+}
+
+/* image */
+img {
+    width: 250px;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: 0 0 20px rgba(255,255,255,0.2);
+    opacity: 0;
+}
+
+/* caption */
+#caption {
+    margin-top: 20px;
+    font-size: 20px;
+    text-align: center;
+    opacity: 0;
+}
+
+/* next button */
+button {
+    margin-top: 30px;
+    padding: 10px 20px;
+    border-radius: 20px;
+    border: none;
+    background: #ff4d6d;
+    color: white;
+    cursor: pointer;
+    opacity: 0;
+}
+</style>
+</head>
+
+<body>
+    <div class="bg-animation">
+    <span></span><span></span><span></span>
+    <span></span><span></span><span></span>
+</div>
+
+    <audio id="music" autoplay loop>
+    <source src="assets/music/Song1.mp3" type="audio/mpeg">
+</audio>
+
+<div id="container">
+    <img id="photo" src="">
+    <div id="caption"></div>
+    <button onclick="nextSlide()">Next ❤️</button>
+</div>
+
+<script>
+
+// 📸 ADD YOUR IMAGES HERE
+const data = [
+    {
+        img: "assets/images/1.jpg",
+        text: "I don’t have a picture of the moment we started… but I feel it every day ❤️"
+    },
+    {
+        img: "assets/images/2.jpg",
+        text: "Somewhere between everything… you became my favorite part of life ✨"
+    },
+    {
+        img: "assets/images/3.jpg",
+        text: "It’s not about the pictures… it’s about how you make me feel 💕"
+    },
+    {
+        img: "assets/images/4.jpg",
+        text: "With you, even the simplest moments feel special 😊"
+    },
+    {
+        img: "assets/images/5.jpg",
+        text: "You didn’t just enter my life… you became my peace ❤️"
+    }
+];
+
+let index = 0;
+
+const photo = document.getElementById("photo");
+const caption = document.getElementById("caption");
+const button = document.querySelector("button");
+
+// show first
+showSlide();
+
+function showSlide() {
+
+    let item = data[index];
+
+    photo.src = item.img;
+    caption.innerText = item.text;
+
+    gsap.fromTo(photo,
+        { opacity: 0, y: 50 },
+        { opacity: 1, y: 0, duration: 1.2 }
+    );
+
+    gsap.fromTo(caption,
+        { opacity: 0 },
+        { opacity: 1, duration: 1.5, delay: 0.5 }
+    );
+
+    gsap.to(button, {
+        opacity: 1,
+        delay: 1
+    });
+}
+
+function nextSlide() {
+
+    gsap.to([photo, caption], {
+        opacity: 0,
+        duration: 0.5,
+        onComplete: () => {
+            index++;
+
+            if (index >= data.length) {
+                window.location.href = "love.html";
+                return;
+            }
+
+            showSlide();
+        }
+    });
+}
+
+const music = document.getElementById("music");
+music.volume = 0.5;
+
+// try play (for safety)
+music.play().catch(() => {});
+
+</script>
+
+</body>
+</html>

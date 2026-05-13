@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You ❤️</title>
+
+<!-- Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+<!-- GSAP -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+<style>
+   
+body {
+    margin: 0;
+    height: 100vh;
+    font-family: Arial;
+    color: white;
+    overflow: hidden;
+
+    /* 🌈 background */
+    background: linear-gradient(-45deg, #ff4d6d, #ff8fab, #7b2cbf, #3a0ca3);
+    background-size: 400% 400%;
+    animation: gradientBG 12s ease infinite;
+
+    /* ✅ CENTER FIX */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* particles */
+.bg-animation span {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 50%;
+    bottom: -50px;
+    animation: floatUp 10s linear infinite;
+}
+
+.bg-animation span:nth-child(1){ left:10%; animation-delay:0s;}
+.bg-animation span:nth-child(2){ left:25%; animation-delay:2s;}
+.bg-animation span:nth-child(3){ left:40%; animation-delay:4s;}
+.bg-animation span:nth-child(4){ left:60%; animation-delay:1s;}
+.bg-animation span:nth-child(5){ left:75%; animation-delay:3s;}
+.bg-animation span:nth-child(6){ left:90%; animation-delay:5s;}
+
+@keyframes floatUp {
+    0% { transform: translateY(0); opacity:0; }
+    50% { opacity:1; }
+    100% { transform: translateY(-110vh); opacity:0; }
+}
+</style>
+</head>
+
+<body>
+    <div class="bg-animation">
+    <span></span><span></span><span></span>
+    <span></span><span></span><span></span>
+</div>
+
+<!-- Start Button -->
+<button id="startBtn" onclick="startExperience()">Start ❤️</button>
+
+<!-- Text Area -->
+<div id="text" style="display:none;"></div>
+
+<!-- Enter Button -->
+<button id="enterBtn" onclick="goNext()" style="display:none;">
+  Enter My Heart ❤️
+</button>
+
+<!-- Music -->
+<audio id="music" loop preload="auto">
+  <source src="assets/music/Song1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const lines = [
+    "Hey...",
+    "Wait a second...",
+    "Do you know what day it is?",
+    "It's not just a normal day...",
+    "It's YOUR day ❤️"
+];
+
+let lineIndex = 0;
+let charIndex = 0;
+
+// ▶️ Start button clicked
+function startExperience() {
+    const music = document.getElementById("music");
+
+    music.play();
+    music.volume = 0.3;
+
+    document.getElementById("startBtn").style.display = "none";
+    document.getElementById("text").style.display = "block";
+
+    typeLine();
+}
+
+// ✨ Typing effect
+function typeLine() {
+    if (lineIndex < lines.length) {
+        if (charIndex < lines[lineIndex].length) {
+            document.getElementById("text").innerHTML += lines[lineIndex].charAt(charIndex);
+            charIndex++;
+            setTimeout(typeLine, 60);
+        } else {
+            setTimeout(() => {
+                document.getElementById("text").innerHTML = "";
+                charIndex = 0;
+                lineIndex++;
+                typeLine();
+            }, 1000);
+        }
+    } else {
+        showFinalText();
+    }
+}
+
+// 🎉 Final message
+function showFinalText() {
+    document.getElementById("text").innerHTML = "🎉 Happy Birthday My Love ❤️ 🎉";
+    document.getElementById("enterBtn").style.display = "block";
+}
+
+// ➡️ Go to next page
+function goNext() {
+    gsap.to("body", {
+        opacity: 0,
+        duration: 2
+    });
+
+    setTimeout(() => {
+        window.location.href = "heart.html";
+    }, 2500);
+}
+</script>
+
+</body>
+</html>

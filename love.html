@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You ❤️</title>
+
+<style>
+  
+body {
+    margin: 0;
+    height: 100vh;
+    font-family: Arial;
+    color: white;
+    overflow: hidden;
+
+    background: linear-gradient(-45deg, #ff4d6d, #ff8fab, #7b2cbf, #3a0ca3);
+    background-size: 400% 400%;
+    animation: gradientBG 12s ease infinite;
+
+    display: flex; /* keep only this */
+}
+
+/* LEFT SIDE (TEXT) */
+#left {
+    width: 50%;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+}
+
+/* text container */
+#textBox {
+    height: 70vh;
+    overflow: hidden;
+    position: relative;
+}
+
+/* lines */
+.line {
+    font-size: 28px;
+    margin: 15px 0;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 1s;
+}
+
+/* visible */
+.line.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* remove old */
+.line.hide {
+    opacity: 0;
+    transform: translateY(-30px);
+}
+
+/* FINAL LINE */
+.final-line {
+    font-size: 42px;
+    font-weight: bold;
+    color: #ff4d6d;
+
+    text-shadow:
+        0 0 10px #ff4d6d,
+        0 0 20px #ff4d6d,
+        0 0 30px #ff4d6d;
+
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+/* RIGHT SIDE (IMAGE) */
+#right {
+    width: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* IMAGE BIG */
+#image {
+    height: 90vh;
+    width: auto;
+    border-radius: 20px;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 1s, transform 2s;
+}
+
+/* BUTTON */
+#nextBtn {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 12px 25px;
+    border-radius: 25px;
+    border: none;
+    background: #ff4d6d;
+    color: white;
+    cursor: pointer;
+    opacity: 0;
+}
+</style>
+</head>
+
+<body>
+    <div class="bg-animation">
+    <span></span><span></span><span></span>
+    <span></span><span></span><span></span>
+</div>
+
+    <audio id="music" autoplay loop>
+    <source src="assets/music/Song1.mp3" type="audio/mpeg">
+</audio>
+
+<!-- LEFT -->
+<div id="left">
+    <div id="textBox"></div>
+</div>
+
+<!-- RIGHT -->
+<div id="right">
+    <img id="image" src="">
+</div>
+
+<button id="nextBtn" onclick="goNext()">Final ❤️</button>
+
+<script>
+    const music = document.getElementById("music");
+music.volume = 0.5;
+
+// try play (for safety)
+music.play().catch(() => {});
+
+const data = [
+{ text: "I don’t know when it started…", img: "assets/images/1.jpg" },
+{ text: "But you slowly became everything ❤️", img: "assets/images/2.jpg" },
+{ text: "You are my peace…", img: "assets/images/3.jpg" },
+{ text: "My chaos…", img: "assets/images/4.jpg" },
+{ text: "My favorite notification 📱", img: "assets/images/5.jpg" },
+{ text: "My best feeling 😊", img: "assets/images/6.jpg" },
+{ text: "My comfort place 💕", img: "assets/images/7.jpg" },
+{ text: "My safe zone…", img: "assets/images/8.jpg" },
+{ text: "The reason I smile randomly 😄", img: "assets/images/9.jpg" },
+{ text: "The reason I overthink sometimes too 😅", img: "assets/images/10.jpg" },
+{ text: "But still…", img: "assets/images/11.jpg" },
+{ text: "I would choose you every time ❤️", img: "assets/images/12.jpg" },
+{ text: "You make normal days special ✨", img: "assets/images/13.jpg" },
+{ text: "You make bad days better…", img: "assets/images/14.jpg" },
+{ text: "You make good days perfect 💖", img: "assets/images/15.jpg" },
+{ text: "I don’t need perfect moments…", img: "assets/images/16.jpg" },
+{ text: "I just need you.", img: "assets/images/17..jpg" },
+{ text: "You are not just important…", img: "assets/images/18..jpg" },
+{ text: "You are necessary.", img: "assets/images/19..jpg" },
+{ text: "And today…", img: "assets/images/20..jpg" },
+{ text: "On your birthday… 🎂", img: "assets/images/21..jpg" },
+{ text: "I just want to say…", img: "assets/images/22..jpg" },
+{ text: "I LOVE YOU ❤️", img: "assets/images/23..jpg" }
+];
+
+const textBox = document.getElementById("textBox");
+const image = document.getElementById("image");
+const btn = document.getElementById("nextBtn");
+
+let i = 0;
+
+function showLine() {
+
+    if (i >= data.length) {
+        btn.style.opacity = 1;
+        return;
+    }
+
+    let item = data[i];
+
+    // 🔥 IMAGE UPDATE (BIG + SMOOTH)
+    image.src = item.img;
+    image.style.opacity = 0;
+
+    setTimeout(() => {
+        image.style.opacity = 1;
+        image.style.transform = "scale(1.05)";
+    }, 100);
+
+    // TEXT
+    let div = document.createElement("div");
+    div.className = "line";
+    div.innerText = item.text;
+
+    if (i === data.length - 1) {
+        div.classList.add("final-line");
+    }
+
+    textBox.appendChild(div);
+
+    setTimeout(() => div.classList.add("show"), 50);
+
+    // 🔥 remove old lines (keep only last 5)
+    let lines = textBox.children;
+    if (lines.length > 5) {
+        lines[0].classList.add("hide");
+        setTimeout(() => lines[0].remove(), 1000);
+    }
+
+    i++;
+
+    setTimeout(showLine, 2800);
+}
+
+function goNext() {
+    window.location.href = "slideshow.html";
+}
+
+showLine();
+
+</script>
+
+</body>
+</html>
